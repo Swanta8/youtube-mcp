@@ -1,0 +1,42 @@
+[project]
+name = "youtube-mcp"
+version = "0.1.0"
+description = "Production-grade MCP server for YouTube transcripts and metadata, with dual-engine fallback (youtube-transcript-api + yt-dlp), smart language fallback, SponsorBlock filtering, and structured errors."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jimme Jon-Ming" }]
+keywords = ["mcp", "youtube", "transcript", "captions", "yt-dlp", "sponsorblock"]
+dependencies = [
+    "mcp>=1.2.0",
+    "pydantic>=2.7",
+    "youtube-transcript-api>=0.6.2",
+    "yt-dlp>=2024.10.7",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+youtube-mcp-server = "youtube_mcp.server:main"
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.10",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/youtube_mcp"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/youtube_mcp"]
+plugins = ["pydantic.mypy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
