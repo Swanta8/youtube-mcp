@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YouTube MCP logo">
+  <defs>
+    <linearGradient id="tile" x1="128" y1="72" x2="384" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5B54"/>
+      <stop offset="0.55" stop-color="#F31313"/>
+      <stop offset="1" stop-color="#C20505"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="256" y1="72" x2="256" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#7a0000" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="72" y="72" width="368" height="368" rx="92" fill="url(#tile)" filter="url(#shadow)"/>
+  <rect x="72" y="72" width="368" height="368" rx="92" fill="url(#sheen)"/>
+
+  <!-- Play head -->
+  <path d="M214 158 L322 218 a18 18 0 0 1 0 31 L214 309 a18 18 0 0 1 -27 -16 V174 a18 18 0 0 1 27 -16 Z" fill="#ffffff"/>
+
+  <!-- Transcript / caption lines -->
+  <rect x="168" y="346" width="176" height="22" rx="11" fill="#ffffff"/>
+  <rect x="168" y="384" width="120" height="22" rx="11" fill="#ffffff" fill-opacity="0.72"/>
+</svg>

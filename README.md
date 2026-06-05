@@ -1,8 +1,27 @@
-# youtube-mcp
+<div align="center">
 
-A production-grade MCP server for YouTube transcripts and metadata.
+<img src="assets/banner.svg" alt="YouTube MCP" width="100%" />
 
-## Why this one
+<br/>
+
+**A production-grade [MCP](https://modelcontextprotocol.io) server for YouTube transcripts and metadata — built to survive YouTube's caption-API changes.**
+
+<br/>
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![MCP](https://img.shields.io/badge/MCP-compatible-7C4DFF)](https://modelcontextprotocol.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![Type-checked: mypy strict](https://img.shields.io/badge/mypy-strict-2a6db0.svg)](https://mypy-lang.org/)
+[![Linted: Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff4b45.svg)](https://github.com/Swanta8/youtube-mcp/pulls)
+
+[Why this one](#-why-this-one) · [Tools](#-what-it-exposes) · [Install](#-install) · [Tool reference](#-tool-reference) · [Errors](#-errors) · [Architecture](#-architecture)
+
+</div>
+
+---
+
+## ✨ Why this one
 
 Most existing YouTube transcript MCP servers break silently when YouTube changes its caption APIs. This one is built to survive those changes:
 
@@ -14,21 +33,23 @@ Most existing YouTube transcript MCP servers break silently when YouTube changes
 | Generic error strings | Typed errors: `video_not_found`, `no_transcripts_available`, `region_blocked`, `rate_limited`, `network_error`, `all_engines_failed` (with per-engine details) |
 | Stale within a year | `yt-dlp` is the gold-standard YouTube tool with weekly updates |
 
-## What it exposes
+## 🧰 What it exposes
 
 Five MCP tools, every one returns a strict Pydantic model:
 
-- **`get_transcript`** — transcript text in `plain` / `paragraphs` / `srt` / `vtt` format, with optional `include_timestamps` and `strip_ads` (SponsorBlock filtering).
-- **`get_video_info`** — title, channel, channel_id, duration, upload_date, view_count, description, chapters, and the lists of manual + auto-generated transcript languages.
-- **`list_available_transcripts`** — three buckets: `manual`, `auto_generated`, `translatable_to`.
-- **`search_in_transcript`** — find substring matches with surrounding context and deep links of the form `https://youtu.be/<id>?t=<seconds>`.
-- **`get_chapters`** — chapter list (title, start_time, end_time).
+| Tool | What it does |
+|---|---|
+| **`get_transcript`** | Transcript text in `plain` / `paragraphs` / `srt` / `vtt` format, with optional `include_timestamps` and `strip_ads` (SponsorBlock filtering). |
+| **`get_video_info`** | Title, channel, channel_id, duration, upload_date, view_count, description, chapters, and the lists of manual + auto-generated transcript languages. |
+| **`list_available_transcripts`** | Three buckets: `manual`, `auto_generated`, `translatable_to`. |
+| **`search_in_transcript`** | Find substring matches with surrounding context and deep links of the form `https://youtu.be/<id>?t=<seconds>`. |
+| **`get_chapters`** | Chapter list (title, start_time, end_time). |
 
-## Install — from-zero guide
+## 📦 Install
 
-Works on macOS, Linux, and Windows. Total time: ~5 minutes.
+> Works on **macOS, Linux, and Windows**. Total time: **~5 minutes**.
 
-### 1. Install `uv` (one-liner)
+### 1. Install `uv`
 
 `uv` is a fast Python package manager from Astral. It also installs Python for you, so you don't need to install Python separately.
 
@@ -48,11 +69,11 @@ uv --version
 ### 2. Get the code
 
 ```bash
-git clone <this repo>
+git clone https://github.com/Swanta8/youtube-mcp.git
 cd youtube-mcp
 ```
 
-(Or download the zip from GitHub and `cd` into the unzipped folder.)
+> Or download the ZIP from GitHub (**Code ▸ Download ZIP**) and `cd` into the unzipped folder.
 
 ### 3. Install dependencies
 
@@ -107,7 +128,7 @@ Replace **both** absolute paths:
 - `command` → the path you got from step 4
 - `args[1]` → the full path to where you cloned the repo (e.g. `/Users/jane/code/youtube-mcp` or `C:\\Users\\jane\\code\\youtube-mcp`)
 
-**Windows note:** in JSON, escape backslashes (`\\`) or use forward slashes (`C:/Users/...`).
+> **Windows note:** in JSON, escape backslashes (`\\`) or use forward slashes (`C:/Users/...`).
 
 ### 7. Restart Claude Desktop
 
@@ -124,7 +145,10 @@ You should see Claude call the `get_transcript` tool and return the lyrics. If y
 > Which transcript languages does that video have?
 > Search the transcript for "never gonna".
 
-### Troubleshooting
+<details>
+<summary><b>🛠️ Troubleshooting</b></summary>
+
+<br/>
 
 | Symptom | Fix |
 |---|---|
@@ -142,7 +166,9 @@ uv run python -c "import asyncio; from youtube_mcp.server import _get_transcript
 
 If that prints text, the server works — the problem is in the Claude Desktop wiring (most often: wrong absolute paths in step 6).
 
-## Try it
+</details>
+
+## 🚀 Try it
 
 ```text
 Get the transcript of https://www.youtube.com/watch?v=dQw4w9WgXcQ in English.
@@ -156,7 +182,7 @@ What chapters does https://youtu.be/jNQXAC9IVRw have?
 Which transcript languages does this video have? https://www.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
-## Tool reference
+## 📖 Tool reference
 
 ### `get_transcript`
 
@@ -200,7 +226,7 @@ Returns title, channel, channel_id, duration, upload_date (ISO YYYY-MM-DD), view
 
 Returns three lists: `manual`, `auto_generated`, `translatable_to`. Each item is `{ "code": "...", "name": "..." }`.
 
-## Errors
+## ⚠️ Errors
 
 Every error response includes an `error_type` field. Always one of:
 
@@ -221,7 +247,7 @@ no_transcripts_available: Video 'abc' has no usable transcripts. Available langu
 {"error_type": "no_transcripts_available", "video_id": "abc", "available_languages": ["en", "es"]}
 ```
 
-## Architecture
+## 🏗️ Architecture
 
 ```
 URL/ID ──► url_parser ──► video_id
@@ -249,7 +275,7 @@ URL/ID ──► url_parser ──► video_id
 - **Fallback engine** (`yt-dlp`): handles age-restricted, certain regional blocks, new caption formats — anything the primary library doesn't yet parse.
 - **Both fail?** You get `all_engines_failed` with per-engine error details. Never a silent empty response.
 
-## Development
+## 🧑‍💻 Development
 
 ```bash
 uv sync --extra dev                          # install deps (incl. mypy + ruff)
@@ -276,6 +302,11 @@ src/youtube_mcp/
 └── errors.py             # typed error hierarchy
 ```
 
-## License
+## 📄 License
 
-MIT
+[MIT](LICENSE) © Jimme Jon-Ming
+
+<div align="center">
+<br/>
+<sub>Built with ❤️ for the <a href="https://modelcontextprotocol.io">Model Context Protocol</a></sub>
+</div>

@@ -1,0 +1,52 @@
+<svg width="1280" height="340" viewBox="0 0 1280 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YouTube MCP — Production-grade YouTube transcripts for MCP">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b0f17"/>
+      <stop offset="0.6" stop-color="#11161f"/>
+      <stop offset="1" stop-color="#181d27"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(250 170) rotate(0) scale(360)">
+      <stop offset="0" stop-color="#F31313" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#F31313" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile2" x1="120" y1="86" x2="320" y2="254" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5B54"/>
+      <stop offset="0.55" stop-color="#F31313"/>
+      <stop offset="1" stop-color="#C20505"/>
+    </linearGradient>
+    <filter id="ds" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#F31313" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="340" rx="0" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#glow)"/>
+
+  <!-- Logo tile -->
+  <g filter="url(#ds)">
+    <rect x="96" y="86" width="168" height="168" rx="44" fill="url(#tile2)"/>
+  </g>
+  <path d="M161 132 L214 161 a10 10 0 0 1 0 18 L161 208 a10 10 0 0 1 -16 -9 V141 a10 10 0 0 1 16 -9 Z" fill="#ffffff"/>
+  <rect x="138" y="226" width="84" height="11" rx="5.5" fill="#ffffff"/>
+  <rect x="138" y="245" width="56" height="11" rx="5.5" fill="#ffffff" fill-opacity="0.7"/>
+
+  <!-- Wordmark -->
+  <text x="312" y="158" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#ffffff" letter-spacing="-1.5">YouTube <tspan fill="#FF4B45">MCP</tspan></text>
+  <text x="316" y="206" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="400" fill="#9aa6b6">Production-grade YouTube transcripts &amp; metadata for MCP</text>
+
+  <!-- Feature pills -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600">
+    <g>
+      <rect x="316" y="240" width="196" height="44" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="340" y="268" fill="#d7dee8">Dual-engine fallback</text>
+    </g>
+    <g>
+      <rect x="528" y="240" width="186" height="44" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="552" y="268" fill="#d7dee8">Structured errors</text>
+    </g>
+    <g>
+      <rect x="730" y="240" width="214" height="44" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="754" y="268" fill="#d7dee8">SponsorBlock filtering</text>
+    </g>
+  </g>
+</svg>
